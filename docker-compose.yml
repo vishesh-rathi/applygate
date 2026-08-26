@@ -1,0 +1,26 @@
+# ApplyGate supporting services.
+#
+# workspace-mcp: the Google Workspace MCP server (Gmail) used as the native
+# Gmail capability. It is connected to TrueForge as a remote MCP connector at
+# http://localhost:8000/mcp. The DUMMY demo Google account is authorized once
+# through the browser flow at http://localhost:8000 — never a personal mailbox.
+#
+# Upstream: https://github.com/taylorwilsdon/google_workspace_mcp (MIT).
+# You must supply your own Google Cloud OAuth client credentials
+# (client_secret.json) — see the upstream quick-start. ApplyGate never sends
+# to real hiring addresses; the demo recipient comes from DEMO_TO_ADDRESS.
+
+services:
+  workspace-mcp:
+    image: ghcr.io/taylorwilsdon/workspace-mcp:latest
+    # If the published image is unavailable, build from source instead:
+    # build:
+    #   context: https://github.com/taylorwilsdon/google_workspace_mcp.git
+    ports:
+      - "8000:8000"
+    environment:
+      - WORKSPACE_EXTERNAL_URL=http://localhost:8000
+    volumes:
+      # OAuth client secret + stored (dummy-account) credentials stay local.
+      - ./data/workspace-mcp:/data
+    restart: unless-stopped

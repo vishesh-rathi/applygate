@@ -1,0 +1,37 @@
+{
+  "model": { "name": "REPLACE_WITH_MAIN_AGENT_MODEL" },
+  "mcp_servers": [
+    {
+      "name": "exa",
+      "enable_tools": ["@all"],
+      "preload": true
+    },
+    {
+      "name": "applygate-tracker",
+      "enable_tools": ["@all"],
+      "preload": true,
+      "require_approval_for_tools": []
+    },
+    {
+      "name": "workspace-gmail",
+      "enable_tools": ["@all"],
+      "preload": true,
+      "require_approval_for_tools": [
+        "send_email",
+        "send_draft",
+        "reply_to_email",
+        "forward_email"
+      ]
+    }
+  ],
+  "config": {
+    "sandbox": { "enabled": true, "file_downloads": true },
+    "dynamic_sub_agents": { "enabled": true },
+    "ask_user_questions": { "enabled": true },
+    "generative_ui": { "enabled": false },
+    "context_management": {
+      "compaction": { "enabled": true, "compaction_threshold_tokens": 50000 },
+      "large_tool_response": { "enabled": true }
+    }
+  }
+}

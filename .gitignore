@@ -1,0 +1,12 @@
+node_modules/
+data/
+*.db
+*.db-journal
+dist/
+.DS_Store
+*.log
+design/
+
+**/.env
+**/.env.*
+!.env.example
